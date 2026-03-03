@@ -1,0 +1,114 @@
+* {
+    box-sizing: border-box;
+    font-family: 'segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: plum;
+}
+
+body.dark {
+    background: #222;
+    color: white;
+}
+
+body.dark .calculator {
+    background: #333;
+}
+
+body.dark .display {
+    background: #444;
+    color: white;
+}
+
+body.dark button {
+    background: #555;
+    color: white;
+}
+
+.calculator {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 90%;
+    max-width: 320px;
+}
+
+.display {
+    background: aliceblue;
+    border-radius: 20px;
+    padding: 1rem;
+    font-size: 2rem;
+    text-align: right;
+    color: black;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+}
+
+button {
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50%;
+    background: lightgray;
+    color: black;
+    box-shadow: 4px 4px 10px #ccc, -4px -4px 10px #fff;
+    transition: all 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ddd;
+    transform: scale(1.0s);
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: inset 2px 2px 6px #ccc, inset -2px -2px 6px #fff;
+}
+
+.equal {
+    grid-column: span 2;
+    border-radius: 30px;
+    background: purple;
+    color: white;
+}
+
+.display.animate {
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width:400px) {
+    button {
+        font-size: 1rem;
+        padding: 0.8rem;
+    }
+}
